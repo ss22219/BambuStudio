@@ -79,26 +79,22 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           brew install automake texinfo
-          brew unlink cmake || true
-          brew tap-new $USER/old-cmake
-          brew extract --version=3.31.0 cmake $USER/old-cmake
-          brew install $USER/old-cmake/cmake@3.31.0
-          brew link --overwrite cmake@3.31.0
-          brew pin cmake@3.31.0
-          ./BuildMac.sh -s -x -a x86_64 -t 10.15 -1
+          brew uninstall --ignore-dependencies cmake || true
+          pipx install cmake==3.31.6
+          export PATH="$HOME/.local/bin:$PATH"
+          cmake --version
+          ./BuildMac.sh -s -x -a x86_64 -t 10.15
 
       - name: Build slicer mac
         if: inputs.os == 'macos-15' || inputs.os == 'macos-26'
         working-directory: ${{ github.workspace }}
         run: |
           brew install automake texinfo
-          brew unlink cmake || true
-          brew tap-new $USER/old-cmake
-          brew extract --version=3.31.0 cmake $USER/old-cmake
-          brew install $USER/old-cmake/cmake@3.31.0
-          brew link --overwrite cmake@3.31.0
-          brew pin cmake@3.31.0
-          ./BuildMac.sh -s -x -a universal -t 10.15 -1
+          brew uninstall --ignore-dependencies cmake || true
+          pipx install cmake==3.31.6
+          export PATH="$HOME/.local/bin:$PATH"
+          cmake --version
+          ./BuildMac.sh -s -x -a universal -t 10.15
 
       - name: pack mac app
         if: github.ref != 'refs/heads/main' && (inputs.os == 'macos-15-intel' || inputs.os == 'macos-15' || inputs.os == 'macos-26')
