@@ -13414,7 +13414,9 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
                 }
             }
 
-            if (!is_project_file && model.looks_like_multipart_object()) {
+            // Local patch: never silently merge multiple objects of an imported file into one
+            // multipart object (e.g. Shapr3D 3MF exports); keep them as separate objects.
+            if (false && !is_project_file && model.looks_like_multipart_object()) {
                 // Load as one object with multiple parts, without asking.
                 // convert_multipart_object() clears the model, including texture_mesh.
                 model.convert_multipart_object(filaments_cnt);
