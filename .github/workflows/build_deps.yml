@@ -127,6 +127,7 @@ jobs:
             pipx install cmake==3.31.6
             export PATH="$HOME/.local/bin:$PATH"
             cmake --version
+            export CMAKE_BUILD_PARALLEL_LEVEL=4
             ./BuildMac.sh -d -x -a x86_64 -t 10.15
             for arch in x86_64; do
                 (cd "${{ github.workspace }}/deps/build/${arch}" && \
@@ -144,6 +145,7 @@ jobs:
             pipx install cmake==3.31.6
             export PATH="$HOME/.local/bin:$PATH"
             cmake --version
+            export CMAKE_BUILD_PARALLEL_LEVEL=4
             ./BuildMac.sh -d -x -a universal -t 10.15
             for arch in arm64 x86_64; do
                 (cd "${{ github.workspace }}/deps/build/${arch}" && \

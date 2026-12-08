@@ -83,6 +83,7 @@ jobs:
           pipx install cmake==3.31.6
           export PATH="$HOME/.local/bin:$PATH"
           cmake --version
+          export CMAKE_BUILD_PARALLEL_LEVEL=4
           ./BuildMac.sh -s -x -a x86_64 -t 10.15
 
       - name: Build slicer mac
@@ -94,6 +95,7 @@ jobs:
           pipx install cmake==3.31.6
           export PATH="$HOME/.local/bin:$PATH"
           cmake --version
+          export CMAKE_BUILD_PARALLEL_LEVEL=4
           ./BuildMac.sh -s -x -a universal -t 10.15
 
       - name: pack mac app
